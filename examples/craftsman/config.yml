@@ -1,0 +1,21 @@
+# Copy to <project>/.craftsman/config.yml (project settings).
+# canon_priority can also live in ~/.config/craftsman/config.yml as your personal default; the project file wins.
+# Every key is optional.
+
+test_command: "vendor/bin/phpunit"          # e.g. "npm test", "swift test", "docker compose exec app vendor/bin/phpunit"
+test_globs: ["tests/**", "*Test.php"]       # keep in sync with the edit permissions in opencode/agents/craftsman-tests.md
+
+mutation_command: ""                        # optional, e.g. "vendor/bin/infection --filter={files}" (Stryker / mutmut / cargo-mutants / Muter)
+
+ignore_paths:                               # skipped by write-tests and canon-review, e.g. AI-generated showcase layouts
+  - "resources/views/showcase/**"
+
+# Your advisor's priorities: rule-ID prefixes, highest first.
+# Overrides 00-canon-map.md when rules overlap or conflict. Unlisted prefixes rank after these.
+canon_priority:
+  - GS      # 1. Grokking Simplicity
+  - TP      # 2. Out of the Tar Pit
+  - DDD     # 3. Domain Modeling Made Functional (functional DDD)
+  # - ADT   # Minsky / King / Wlaschin
+  # - FCIS  # Bernhardt
+  # - YAGNI
